@@ -7,6 +7,7 @@ import { TechStack } from "@/components/TechStack";
 import { Services } from "@/components/Services";
 import { Process } from "@/components/Process";
 import { Portfolio } from "@/components/Portfolio";
+import { Contact } from "@/components/Contact";
 // import { Testimonials } from "@/components/Testimonials";
 
 export default function Home() {
@@ -44,6 +45,9 @@ export default function Home() {
 
         {/* Client Testimonials Section */}
         {/* <Testimonials /> */}
+
+        {/* Contact Us Section */}
+        <Contact />
       </main>
     </div>
   );
