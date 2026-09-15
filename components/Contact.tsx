@@ -98,7 +98,7 @@ export function Contact() {
             <div className="space-y-6 pt-2">
               {/* Email Us */}
               <a
-                href="mailto:hello@nexusdev.io"
+                href="mailto:runtimeservices24@gmail.com"
                 className="flex items-center gap-4 group p-2 -ml-2 rounded-2xl hover:bg-white/[0.03] transition-colors duration-300"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#0c1427] border border-blue-500/20 flex items-center justify-center text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.15)] group-hover:scale-105 group-hover:border-blue-500/40 group-hover:text-blue-300 transition-all duration-300 shrink-0">
@@ -109,7 +109,7 @@ export function Contact() {
                     Email Us
                   </div>
                   <div className="text-xs sm:text-sm text-slate-400 group-hover:text-slate-300 transition-colors">
-                    hello@nexusdev.io
+                    runtimeservices24@gmail.com
                   </div>
                 </div>
               </a>
@@ -133,7 +133,7 @@ export function Contact() {
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-4">
               <a
-                href="https://nexusdev.io"
+                href="https://runtimeservices.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Website"

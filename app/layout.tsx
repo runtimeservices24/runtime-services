@@ -12,6 +12,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { Footer } from "@/components/Footer";
+
 export const metadata: Metadata = {
   title: "Runtime Services | We Build Digital Excellence for Modern Businesses",
   description: "Runtime Services is a leading digital agency creating custom development solutions, clean UX/UI designs, and high-performance software engineering for modern businesses.",
@@ -27,7 +29,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
