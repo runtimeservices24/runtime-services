@@ -13,7 +13,10 @@ export function Footer() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               {/* Logo & Brand Name */}
-              <Link href="/" className="inline-flex items-center gap-3 group mb-5">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-3 group mb-5"
+              >
                 <div className="relative flex items-center justify-center">
                   {/* Ambient Green Pulse Glow on Hover */}
                   <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#2ebd59] to-[#10b981] opacity-0 blur-sm group-hover:opacity-75 transition-all duration-300 pointer-events-none" />
@@ -32,14 +35,16 @@ export function Footer() {
 
                 <span className="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
                   <span>Runtime</span>
-                  <span className="text-[#2ebd59] font-extrabold">Services</span>
+                  <span className="text-[#2ebd59] font-extrabold">
+                    Services
+                  </span>
                 </span>
               </Link>
 
               {/* Tagline */}
               <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                Premium software development agency helping businesses scale with
-                cutting-edge technology and exceptional design.
+                Premium software development agency helping businesses scale
+                with cutting-edge technology and exceptional design.
               </p>
             </div>
 
@@ -122,14 +127,14 @@ export function Footer() {
                     Portfolio
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link
                     href="#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Careers
                   </Link>
-                </li>
+                </li> */}
               </ul>
             </div>
 
@@ -147,22 +152,22 @@ export function Footer() {
                     Contact
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link
                     href="#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Privacy Policy
                   </Link>
-                </li>
-                <li>
+                </li> */}
+                {/* <li>
                   <Link
                     href="#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Terms of Service
                   </Link>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>
@@ -171,7 +176,7 @@ export function Footer() {
         {/* Sub-Footer Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           {/* Bottom Policy Links */}
-          <div className="flex items-center gap-6">
+          {/* <div className="flex items-center gap-6">
             <Link
               href="#contact"
               className="hover:text-slate-300 transition-colors duration-200"
@@ -190,7 +195,7 @@ export function Footer() {
             >
               Cookies
             </Link>
-          </div>
+          </div> */}
 
           {/* Built with attribution */}
           <div className="text-slate-500">
