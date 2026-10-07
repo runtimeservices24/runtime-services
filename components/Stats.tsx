@@ -46,7 +46,7 @@ export function Stats() {
                 className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#0c1630] to-[#04061a] border border-blue-950/40 relative overflow-hidden group transition-all duration-300"
               >
                 <span className="text-4xl sm:text-5xl font-black text-blue-500 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  10+
+                  1+
                 </span>
                 <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
                   Years of Experience
@@ -60,7 +60,7 @@ export function Stats() {
                 className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 relative overflow-hidden group transition-all duration-300"
               >
                 <span className="text-4xl sm:text-5xl font-black text-purple-400 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  200+
+                  5+
                 </span>
                 <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
                   Projects Delivered
@@ -91,10 +91,10 @@ export function Stats() {
                 className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#1a0e3c] to-[#04061a] border border-purple-950/40 relative overflow-hidden group transition-all duration-300"
               >
                 <span className="text-4xl sm:text-5xl font-black text-blue-500 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  15+
+                  24/7
                 </span>
                 <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
-                  Countries Served
+                  Service Support
                 </span>
               </motion.div>
             </div>
