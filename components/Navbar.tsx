@@ -79,12 +79,12 @@ export function Navbar() {
           >
             Portfolio
           </Link>
-          <Link
+          {/* <Link
             href="#blog"
             className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200"
           >
             Blog
-          </Link>
+          </Link> */}
         </nav>
 
         {/* CTA Button */}
