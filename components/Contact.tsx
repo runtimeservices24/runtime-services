@@ -34,6 +34,7 @@ export function Contact({
   const [highlightService, setHighlightService] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Adjust state during render when selectedService prop changes (React recommended pattern: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
   const [prevSelectedService, setPrevSelectedService] = useState(selectedService);
@@ -72,25 +73,43 @@ export function Contact({
     };
   }, [onServiceChange]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage(null);
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
+
       setIsSubmitted(true);
+      setFormData({
+        fullName: "",
+        email: "",
+        projectType: selectedService || "Website Development",
+        budget: "",
+        message: "",
+      });
+
       setTimeout(() => {
         setIsSubmitted(false);
-        setFormData({
-          fullName: "",
-          email: "",
-          projectType: selectedService || "Website Development",
-          budget: "",
-          message: "",
-        });
-      }, 4000);
-    }, 1000);
+      }, 5000);
+    } catch (err: any) {
+      setErrorMessage(
+        err.message || "Failed to send message. Please try again later."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -408,7 +427,7 @@ export function Contact({
                   </button>
                 </div>
 
-                {/* Feedback note when submitted */}
+                {/* Feedback note when submitted or error */}
                 <AnimatePresence>
                   {isSubmitted && (
                     <motion.div
@@ -419,6 +438,17 @@ export function Contact({
                     >
                       Thank you! We received your message and will reach out
                       within 24 hours.
+                    </motion.div>
+                  )}
+
+                  {errorMessage && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs text-center font-medium"
+                    >
+                      {errorMessage}
                     </motion.div>
                   )}
                 </AnimatePresence>
