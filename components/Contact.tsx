@@ -35,17 +35,24 @@ export function Contact({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Sync when selectedService prop changes
-  useEffect(() => {
-    if (selectedService && projectTypeOptions.includes(selectedService)) {
+  // Adjust state during render when selectedService prop changes (React recommended pattern: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
+  const [prevSelectedService, setPrevSelectedService] = useState(selectedService);
+  if (selectedService && selectedService !== prevSelectedService) {
+    setPrevSelectedService(selectedService);
+    if (projectTypeOptions.includes(selectedService)) {
       setFormData((prev) => ({ ...prev, projectType: selectedService }));
       setHighlightService(true);
-      const timer = setTimeout(() => setHighlightService(false), 2500);
-      return () => clearTimeout(timer);
     }
-  }, [selectedService]);
+  }
 
-  // Listen for global custom events or query params
+  // Clear highlight after timer expires
+  useEffect(() => {
+    if (!highlightService) return;
+    const timer = setTimeout(() => setHighlightService(false), 2500);
+    return () => clearTimeout(timer);
+  }, [highlightService]);
+
+  // Listen for global custom events
   useEffect(() => {
     const handleServiceEvent = (e: Event) => {
       const customEvent = e as CustomEvent<string>;
@@ -55,24 +62,15 @@ export function Contact({
       ) {
         setFormData((prev) => ({ ...prev, projectType: customEvent.detail }));
         setHighlightService(true);
-        setTimeout(() => setHighlightService(false), 2500);
+        onServiceChange?.(customEvent.detail);
       }
     };
 
     window.addEventListener("select-service", handleServiceEvent);
-
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const serviceParam = params.get("service");
-      if (serviceParam && projectTypeOptions.includes(serviceParam)) {
-        setFormData((prev) => ({ ...prev, projectType: serviceParam }));
-      }
-    }
-
     return () => {
       window.removeEventListener("select-service", handleServiceEvent);
     };
-  }, []);
+  }, [onServiceChange]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
