@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
@@ -11,6 +12,8 @@ import { Contact } from "@/components/Contact";
 // import { Testimonials } from "@/components/Testimonials";
 
 export default function Home() {
+  const [selectedService, setSelectedService] = useState<string>("Website Development");
+
   return (
     <div className="bg-[#02020a] text-slate-100">
       {/* Background Glow Blobs — fixed so they never affect document layout/overflow */}
@@ -32,7 +35,7 @@ export default function Home() {
         <Stats />
 
         {/* Comprehensive Software Solutions Section */}
-        <Services />
+        <Services onSelectService={setSelectedService} />
 
         {/* Workflow / Process Section */}
         <Process />
@@ -47,7 +50,10 @@ export default function Home() {
         {/* <Testimonials /> */}
 
         {/* Contact Us Section */}
-        <Contact />
+        <Contact
+          selectedService={selectedService}
+          onServiceChange={setSelectedService}
+        />
       </main>
     </div>
   );

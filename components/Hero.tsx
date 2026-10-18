@@ -35,7 +35,7 @@ export function Hero() {
         {/* Subtext */}
         <p className="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
           We focus on solving complex technology challenges with custom
-          development solutions. Let's create something high-performing,
+          development solutions. Let&apos;s create something high-performing,
           resilient, and beautiful together.
         </p>
 

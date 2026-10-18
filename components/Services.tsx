@@ -50,7 +50,20 @@ const services = [
   },
 ];
 
-export function Services() {
+interface ServicesProps {
+  onSelectService?: (serviceTitle: string) => void;
+}
+
+export function Services({ onSelectService }: ServicesProps = {}) {
+  const handleSelectService = (title: string) => {
+    onSelectService?.(title);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("select-service", { detail: title })
+      );
+    }
+  };
+
   return (
     <section id="services" className="relative z-10 py-24 border-t border-white/5 bg-[#02020a]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -116,7 +129,14 @@ export function Services() {
                   },
                 }}
                 whileHover={{ y: -6, scale: 1.01 }}
-                className="glass-panel p-8 sm:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] hover:border-indigo-500/20 hover:bg-[#0a0d1e]/75 flex flex-col items-start text-left h-full transition-all duration-300 group relative overflow-hidden"
+                onClick={() => {
+                  handleSelectService(service.title);
+                  const el = document.getElementById("contact");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="glass-panel p-8 sm:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] hover:border-indigo-500/20 hover:bg-[#0a0d1e]/75 flex flex-col items-start text-left h-full transition-all duration-300 group relative overflow-hidden cursor-pointer"
               >
                 {/* Subtle top-corner gradient line */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover:via-indigo-500/40 transition-all duration-500" />
@@ -136,12 +156,16 @@ export function Services() {
                   {service.description}
                 </p>
 
-                {/* Learn More Link */}
+                {/* Book Now Button */}
                 <Link
                   href={`#contact`}
-                  className="inline-flex items-center text-xs font-bold tracking-wider text-indigo-400 hover:text-indigo-300 uppercase transition-colors duration-300 mt-auto"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleSelectService(service.title);
+                  }}
+                  className="inline-flex items-center text-xs font-bold tracking-wider text-indigo-400 hover:text-indigo-300 uppercase transition-colors duration-300 mt-auto group/btn"
                 >
-                  LEARN MORE <span className="ml-1 text-[11px] transform group-hover:translate-x-1.5 transition-transform duration-300">›</span>
+                  BOOK NOW <span className="ml-1 text-[11px] transform group-hover/btn:translate-x-1.5 group-hover:translate-x-1.5 transition-transform duration-300">›</span>
                 </Link>
               </motion.div>
             );

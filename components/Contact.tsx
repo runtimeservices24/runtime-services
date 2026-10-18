@@ -1,24 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Mail,
-  ChevronDown,
-  CheckCircle2,
-} from "lucide-react";
+import { Mail, ChevronDown, CheckCircle2 } from "lucide-react";
 
-export function Contact() {
+interface ContactProps {
+  selectedService?: string;
+  onServiceChange?: (service: string) => void;
+}
+
+export function Contact({
+  selectedService,
+  onServiceChange,
+}: ContactProps = {}) {
+  const projectTypeOptions = [
+    "Website Development",
+    "Mobile App Development",
+    "UI/UX Design",
+    "Frontend Development",
+    "Backend Development",
+    "Vendor Credit Solutions",
+    "Custom Software / Other",
+  ];
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
-    projectType: "Website Development",
+    projectType: selectedService || "Website Development",
     budget: "",
     message: "",
   });
 
+  const [highlightService, setHighlightService] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Sync when selectedService prop changes
+  useEffect(() => {
+    if (selectedService && projectTypeOptions.includes(selectedService)) {
+      setFormData((prev) => ({ ...prev, projectType: selectedService }));
+      setHighlightService(true);
+      const timer = setTimeout(() => setHighlightService(false), 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [selectedService]);
+
+  // Listen for global custom events or query params
+  useEffect(() => {
+    const handleServiceEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (
+        customEvent.detail &&
+        projectTypeOptions.includes(customEvent.detail)
+      ) {
+        setFormData((prev) => ({ ...prev, projectType: customEvent.detail }));
+        setHighlightService(true);
+        setTimeout(() => setHighlightService(false), 2500);
+      }
+    };
+
+    window.addEventListener("select-service", handleServiceEvent);
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const serviceParam = params.get("service");
+      if (serviceParam && projectTypeOptions.includes(serviceParam)) {
+        setFormData((prev) => ({ ...prev, projectType: serviceParam }));
+      }
+    }
+
+    return () => {
+      window.removeEventListener("select-service", handleServiceEvent);
+    };
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,23 +87,13 @@ export function Contact() {
         setFormData({
           fullName: "",
           email: "",
-          projectType: "Website Development",
+          projectType: selectedService || "Website Development",
           budget: "",
           message: "",
         });
       }, 4000);
     }, 1000);
   };
-
-  const projectTypeOptions = [
-    "Website Development",
-    "Mobile App Development",
-    "UI/UX Design",
-    "Frontend Development",
-    "Backend Development",
-    "Vendor Credit Solutions",
-    "Custom Software / Other",
-  ];
 
   return (
     <section
@@ -80,9 +124,7 @@ export function Contact() {
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15]">
               Let&apos;s Build Something{" "}
-              <span className="text-[#a855f7] font-black">
-                Incredible
-              </span>{" "}
+              <span className="text-[#a855f7] font-black">Incredible</span>{" "}
               Together
             </h2>
 
@@ -257,20 +299,36 @@ export function Contact() {
 
                 {/* Project Type */}
                 <div className="space-y-2">
-                  <label
-                    htmlFor="projectType"
-                    className="block text-xs font-semibold text-slate-300 uppercase tracking-wider"
-                  >
-                    Project Type
-                  </label>
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="projectType"
+                      className="block text-xs font-semibold text-slate-300 uppercase tracking-wider"
+                    >
+                      Project Type
+                    </label>
+                    {highlightService && (
+                      <span className="text-[11px] font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30 animate-pulse flex items-center gap-1">
+                        ✓ Selected from Services
+                      </span>
+                    )}
+                  </div>
                   <div className="relative">
                     <select
                       id="projectType"
                       value={formData.projectType}
-                      onChange={(e) =>
-                        setFormData({ ...formData, projectType: e.target.value })
-                      }
-                      className="w-full appearance-none bg-[#121929] border border-white/[0.06] rounded-xl px-4 py-3.5 pr-10 text-sm text-slate-200 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/40 transition-all duration-200 cursor-pointer"
+                      onChange={(e) => {
+                        setHighlightService(false);
+                        setFormData({
+                          ...formData,
+                          projectType: e.target.value,
+                        });
+                        onServiceChange?.(e.target.value);
+                      }}
+                      className={`w-full appearance-none bg-[#121929] border rounded-xl px-4 py-3.5 pr-10 text-sm text-slate-200 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/40 transition-all duration-300 cursor-pointer ${
+                        highlightService
+                          ? "border-indigo-500/80 ring-2 ring-indigo-500/40 shadow-[0_0_20px_rgba(99,102,241,0.25)] bg-[#121a30]"
+                          : "border-white/[0.06]"
+                      }`}
                     >
                       {projectTypeOptions.map((opt) => (
                         <option
