@@ -306,11 +306,11 @@ export function Contact({
                     >
                       Project Type
                     </label>
-                    {highlightService && (
+                    {/* {highlightService && (
                       <span className="text-[11px] font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30 animate-pulse flex items-center gap-1">
-                        ✓ Selected from Services
+                        ✓ Auto-selected
                       </span>
-                    )}
+                    )} */}
                   </div>
                   <div className="relative">
                     <select

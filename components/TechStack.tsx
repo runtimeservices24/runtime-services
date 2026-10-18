@@ -55,7 +55,20 @@ const techStack: TechItem[] = [
   },
 ];
 
-export function TechStack() {
+interface TechStackProps {
+  onSelectService?: (serviceTitle: string) => void;
+}
+
+export function TechStack({ onSelectService }: TechStackProps = {}) {
+  const handleSelectCustomStack = () => {
+    const targetService = "Custom Software / Other";
+    onSelectService?.(targetService);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("select-service", { detail: targetService })
+      );
+    }
+  };
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -136,6 +149,7 @@ export function TechStack() {
           >
             <Link
               href="#contact"
+              onClick={handleSelectCustomStack}
               className="inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 rounded-full border border-slate-700/70 hover:border-indigo-500/50 bg-[#0a0d1d]/80 hover:bg-[#11162e]/90 text-slate-300 hover:text-white text-xs sm:text-sm font-medium tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] backdrop-blur-md transition-all duration-300 group"
             >
               <span className="text-slate-400 group-hover:text-indigo-300 font-semibold mr-1.5 transition-colors duration-200">

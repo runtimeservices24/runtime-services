@@ -48,7 +48,7 @@ export function Portfolio() {
             </motion.h2>
           </div>
           
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -60,7 +60,7 @@ export function Portfolio() {
             >
               View All Case Studies
             </Link>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Projects Grid */}

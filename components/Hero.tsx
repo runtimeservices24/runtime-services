@@ -17,7 +17,7 @@ export function Hero() {
       >
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/5 backdrop-blur-md shadow-[0_0_15px_rgba(99,102,241,0.1)]">
-          <Sparkles size={14} className="text-indigo-400 animate-pulse" />
+          {/* <Sparkles size={14} className="text-indigo-400 animate-pulse" /> */}
           <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
             Next-Gen Software Agency
           </span>

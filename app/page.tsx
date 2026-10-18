@@ -44,7 +44,7 @@ export default function Home() {
         <Portfolio />
 
         {/* Tech Stack Capabilities Section */}
-        <TechStack />
+        <TechStack onSelectService={setSelectedService} />
 
         {/* Client Testimonials Section */}
         {/* <Testimonials /> */}
