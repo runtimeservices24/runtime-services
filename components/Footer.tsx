@@ -154,6 +154,14 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/#faq"
+                    className="hover:text-white transition-colors duration-200"
+                  >
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/privacy"
                     className="hover:text-white transition-colors duration-200"
                   >
