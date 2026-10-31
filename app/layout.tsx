@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.runtimeservices.online"),
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body>
         {children}
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
