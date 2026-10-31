@@ -29,6 +29,12 @@ const sections = [
           <li>The message you write to us</li>
         </ul>
         <p>
+          We also use Vercel Web Analytics to count page visits. It collects
+          anonymous, aggregated data (such as pages viewed, country, and
+          device type), does not use cookies, and cannot identify you
+          personally.
+        </p>
+        <p>
           We do not use cookies for tracking or advertising, and we do not ask
           you to create an account.
         </p>

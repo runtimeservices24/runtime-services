@@ -14,9 +14,63 @@ function escapeHtml(value: unknown): string {
 const SEND_FAILED_MESSAGE =
   "We couldn't send your message right now. Please email us directly at runtimeservices24@gmail.com.";
 
+// Basic per-IP rate limit. Kept in server memory, so it applies per server
+// instance: it slows down repeated spam but is not a hard global limit.
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const recentSubmissions = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (recentSubmissions.get(ip) ?? []).filter(
+    (t) => now - t < RATE_LIMIT_WINDOW_MS
+  );
+
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    recentSubmissions.set(ip, timestamps);
+    return true;
+  }
+
+  timestamps.push(now);
+  recentSubmissions.set(ip, timestamps);
+
+  // Drop stale entries so the map can't grow forever
+  if (recentSubmissions.size > 1000) {
+    for (const [key, times] of recentSubmissions) {
+      if (times.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) {
+        recentSubmissions.delete(key);
+      }
+    }
+  }
+
+  return false;
+}
+
 export async function POST(req: Request) {
   try {
-    const { fullName, email, projectType, budget, message } = await req.json();
+    const { fullName, email, projectType, budget, message, website } =
+      await req.json();
+
+    // Honeypot: "website" is a hidden field real visitors never see or fill in.
+    // Bots that fill it get a fake success so they don't retry.
+    if (website) {
+      return NextResponse.json({ success: true });
+    }
+
+    const ip =
+      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+      req.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        {
+          error:
+            "You've sent several messages in a short time. Please wait a few minutes and try again, or message us on WhatsApp.",
+        },
+        { status: 429 }
+      );
+    }
 
     if (!fullName || !email || !message) {
       return NextResponse.json(

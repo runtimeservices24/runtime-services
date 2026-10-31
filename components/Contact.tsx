@@ -14,6 +14,21 @@ const PROJECT_TYPE_OPTIONS = [
   "Custom Software / Other",
 ];
 
+const NEXT_STEPS = [
+  {
+    title: "We reply within 24h",
+    description: "A real person reads your message and gets back to you.",
+  },
+  {
+    title: "Free discovery call",
+    description: "We talk through your goals, scope, and timeline.",
+  },
+  {
+    title: "Proposal & timeline",
+    description: "You get a clear plan and quote. No obligation.",
+  },
+];
+
 interface ContactProps {
   selectedService?: string;
   // Increments each time a service is picked elsewhere on the page (even the same one again)
@@ -34,6 +49,8 @@ export function Contact({
     message: "",
   });
 
+  // Honeypot: hidden from real visitors; only bots fill it in
+  const [website, setWebsite] = useState("");
   const [highlightService, setHighlightService] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -65,7 +82,7 @@ export function Contact({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website }),
       });
 
       const data = await res.json();
@@ -235,6 +252,20 @@ export function Contact({
           >
             <div className="relative rounded-3xl p-7 sm:p-10 md:p-11 bg-[#090d19]/90 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/20">
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Honeypot field: off-screen and skipped by keyboard/screen readers, so only bots fill it */}
+                <div aria-hidden="true" className="absolute -left-[10000px] w-px h-px overflow-hidden">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 {/* Full Name & Email Address */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Full Name */}
@@ -419,6 +450,30 @@ export function Contact({
                   )}
                 </AnimatePresence>
               </form>
+            </div>
+
+            {/* What happens next: sets expectations before visitors hit Send */}
+            <div className="mt-6 px-1">
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
+                What happens next
+              </div>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {NEXT_STEPS.map((step, index) => (
+                  <li key={step.title} className="flex items-start gap-3">
+                    <span className="w-7 h-7 shrink-0 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-bold flex items-center justify-center">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-200">
+                        {step.title}
+                      </div>
+                      <div className="text-xs text-slate-500 leading-relaxed">
+                        {step.description}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </motion.div>
         </div>
