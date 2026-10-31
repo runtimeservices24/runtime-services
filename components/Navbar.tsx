@@ -6,9 +6,39 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const NAV_LINKS = [
+  { id: "services", label: "Services" },
+  { id: "process", label: "Process" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
+];
+
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+
+  // Highlight the nav link for whichever section crosses a band just above the
+  // middle of the screen; no link is highlighted over the hero/stats area.
+  useEffect(() => {
+    const visible = new Map<string, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+        const current = NAV_LINKS.find((link) => visible.get(link.id));
+        setActiveSection(current ? current.id : "");
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    NAV_LINKS.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,30 +110,29 @@ export function Navbar() {
 
         {/* Desktop Navigation links */}
         <nav className="hidden md:flex items-center gap-8">
-          <Link
-            href="#services"
-            className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200"
-          >
-            Services
-          </Link>
-          <Link
-            href="#process"
-            className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200"
-          >
-            Process
-          </Link>
-          <Link
-            href="#portfolio"
-            className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200"
-          >
-            Portfolio
-          </Link>
-          {/* <Link
-            href="#blog"
-            className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200"
-          >
-            Blog
-          </Link> */}
+          {NAV_LINKS.map(({ id, label }) => {
+            const isActive = activeSection === id;
+            return (
+              <Link
+                key={id}
+                href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative py-1 text-sm font-medium transition-colors duration-200 ${
+                  isActive ? "text-white" : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {label}
+                {/* Active indicator slides between links */}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400"
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* CTA Button */}
@@ -139,27 +168,20 @@ export function Navbar() {
             className="absolute top-0 left-0 right-0 h-screen bg-[#02020a]/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 z-40 border-b border-indigo-950/40"
           >
             <nav className="flex flex-col items-center gap-6 text-xl">
-              <Link
-                href="#services"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                Services
-              </Link>
-              <Link
-                href="#process"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                Process
-              </Link>
-              <Link
-                href="#portfolio"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                Portfolio
-              </Link>
+              {/* "Contact" is covered by the Get in Touch button below */}
+              {NAV_LINKS.filter(({ id }) => id !== "contact").map(({ id, label }) => (
+                <Link
+                  key={id}
+                  href={`#${id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  className={`transition-colors ${
+                    activeSection === id ? "text-white font-semibold" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
               <Link
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
