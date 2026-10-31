@@ -63,6 +63,21 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
+  /* Keep anchor targets clear of the fixed navbar */
+  scroll-padding-top: 5rem;
+}
+
+/* Visitors who enabled "reduce motion" in their OS: stop looping/decorative animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-pulse {
+    animation: none;
+  }
 }
 
 body {

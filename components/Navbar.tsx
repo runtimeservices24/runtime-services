@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,6 +21,25 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // While the mobile menu is open: lock page scroll and close on Escape.
+  // Lock is applied to <html> because it owns the document scroll (see globals.css).
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -101,59 +120,57 @@ export function Navbar() {
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden p-2 text-slate-300 hover:text-white relative z-50"
-          aria-label="Toggle menu"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile Navigation Dropdown */}
-      {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="absolute top-0 left-0 right-0 h-screen bg-[#02020a]/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 z-40 border-b border-indigo-950/40"
-        >
-          <nav className="flex flex-col items-center gap-6 text-xl">
-            <Link
-              href="#services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Services
-            </Link>
-            <Link
-              href="#process"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Process
-            </Link>
-            <Link
-              href="#portfolio"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Portfolio
-            </Link>
-            <Link
-              href="#blog"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Blog
-            </Link>
-            <Link
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-4 px-8 py-3 rounded-full text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500"
-            >
-              Get in Touch
-            </Link>
-          </nav>
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-0 left-0 right-0 h-screen bg-[#02020a]/95 backdrop-blur-lg flex flex-col justify-center items-center gap-8 z-40 border-b border-indigo-950/40"
+          >
+            <nav className="flex flex-col items-center gap-6 text-xl">
+              <Link
+                href="#services"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-slate-300 hover:text-white transition-colors"
+              >
+                Services
+              </Link>
+              <Link
+                href="#process"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-slate-300 hover:text-white transition-colors"
+              >
+                Process
+              </Link>
+              <Link
+                href="#portfolio"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-slate-300 hover:text-white transition-colors"
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-4 px-8 py-3 rounded-full text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500"
+              >
+                Get in Touch
+              </Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

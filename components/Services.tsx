@@ -57,11 +57,6 @@ interface ServicesProps {
 export function Services({ onSelectService }: ServicesProps = {}) {
   const handleSelectService = (title: string) => {
     onSelectService?.(title);
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-service", { detail: title })
-      );
-    }
   };
 
   return (
@@ -115,11 +110,11 @@ export function Services({ onSelectService }: ServicesProps = {}) {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
-          {services.map((service, index) => {
+          {services.map((service) => {
             const IconComponent = service.icon;
             return (
               <motion.div
-                key={index}
+                key={service.title}
                 variants={{
                   hidden: { opacity: 0, y: 35 },
                   visible: {
@@ -129,43 +124,36 @@ export function Services({ onSelectService }: ServicesProps = {}) {
                   },
                 }}
                 whileHover={{ y: -6, scale: 1.01 }}
-                onClick={() => {
-                  handleSelectService(service.title);
-                  const el = document.getElementById("contact");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-                className="glass-panel p-8 sm:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] hover:border-indigo-500/20 hover:bg-[#0a0d1e]/75 flex flex-col items-start text-left h-full transition-all duration-300 group relative overflow-hidden cursor-pointer"
+                className="h-full"
               >
-                {/* Subtle top-corner gradient line */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover:via-indigo-500/40 transition-all duration-500" />
-
-                {/* Icon */}
-                <div className={`mb-8 text-indigo-400 group-hover:text-indigo-300 transition-colors duration-300`}>
-                  <IconComponent size={32} className={`stroke-[1.3] ${service.iconColor}`} />
-                </div>
-
-                {/* Title */}
-                <h3 className="text-xl font-bold text-white mb-4 group-hover:text-indigo-200 transition-colors duration-300">
-                  {service.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-8 flex-grow">
-                  {service.description}
-                </p>
-
-                {/* Book Now Button */}
+                {/* Whole card is one link: clickable, focusable, and Enter-activatable */}
                 <Link
-                  href={`#contact`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleSelectService(service.title);
-                  }}
-                  className="inline-flex items-center text-xs font-bold tracking-wider text-indigo-400 hover:text-indigo-300 uppercase transition-colors duration-300 mt-auto group/btn"
+                  href="#contact"
+                  onClick={() => handleSelectService(service.title)}
+                  className="glass-panel p-8 sm:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] hover:border-indigo-500/20 hover:bg-[#0a0d1e]/75 flex flex-col items-start text-left h-full transition-all duration-300 group relative overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/70"
                 >
-                  BOOK NOW <span className="ml-1 text-[11px] transform group-hover/btn:translate-x-1.5 group-hover:translate-x-1.5 transition-transform duration-300">›</span>
+                  {/* Subtle top-corner gradient line */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover:via-indigo-500/40 transition-all duration-500" />
+
+                  {/* Icon */}
+                  <div className={`mb-8 text-indigo-400 group-hover:text-indigo-300 transition-colors duration-300`}>
+                    <IconComponent size={32} className={`stroke-[1.3] ${service.iconColor}`} />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl font-bold text-white mb-4 group-hover:text-indigo-200 transition-colors duration-300">
+                    {service.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-8 flex-grow">
+                    {service.description}
+                  </p>
+
+                  {/* Book Now label (the whole card is the link) */}
+                  <span className="inline-flex items-center text-xs font-bold tracking-wider text-indigo-400 group-hover:text-indigo-300 uppercase transition-colors duration-300 mt-auto">
+                    BOOK NOW <span className="ml-1 text-[11px] transform group-hover:translate-x-1.5 transition-transform duration-300">›</span>
+                  </span>
                 </Link>
               </motion.div>
             );

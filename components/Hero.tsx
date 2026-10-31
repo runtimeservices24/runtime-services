@@ -52,10 +52,10 @@ export function Hero() {
             />
           </Link>
           <Link
-            href="#contact"
+            href="#portfolio"
             className="inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-slate-300 hover:text-white border border-slate-700/80 hover:border-slate-500/80 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-sm transition-all duration-300"
           >
-            Contact Us
+            View Our Work
           </Link>
         </div>
 

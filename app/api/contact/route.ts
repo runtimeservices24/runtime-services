@@ -1,5 +1,19 @@
 import { NextResponse } from "next/server";
 
+// Escape user input before inserting it into the email HTML to prevent HTML injection
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Shown to visitors whenever sending fails; the real cause is logged server-side only
+const SEND_FAILED_MESSAGE =
+  "We couldn't send your message right now. Please email us directly at runtimeservices24@gmail.com.";
+
 export async function POST(req: Request) {
   try {
     const { fullName, email, projectType, budget, message } = await req.json();
@@ -13,17 +27,22 @@ export async function POST(req: Request) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const adminEmail = process.env.ADMIN_EMAIL || "runtimeservices24@gmail.com";
+    const fromEmail =
+      process.env.CONTACT_FROM_EMAIL ||
+      "Runtime Services Contact <contact@runtimeservices.online>";
 
     if (!apiKey) {
-      console.warn("RESEND_API_KEY is missing in environment variables (.env.local)");
-      return NextResponse.json(
-        {
-          error:
-            "RESEND_API_KEY is not configured in .env.local. Please add your Resend API key to start receiving emails.",
-        },
-        { status: 500 }
-      );
+      console.error("RESEND_API_KEY is not set in environment variables");
+      return NextResponse.json({ error: SEND_FAILED_MESSAGE }, { status: 500 });
     }
+
+    const safe = {
+      fullName: escapeHtml(fullName),
+      email: escapeHtml(email),
+      projectType: escapeHtml(projectType || "General Inquiry"),
+      budget: escapeHtml(budget || "Not specified"),
+      message: escapeHtml(message),
+    };
 
     // Send email using Resend REST API (no extra npm packages required)
     const response = await fetch("https://api.resend.com/emails", {
@@ -33,7 +52,7 @@ export async function POST(req: Request) {
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        from: "Runtime Services Contact <onboarding@resend.dev>",
+        from: fromEmail,
         to: [adminEmail],
         reply_to: email,
         subject: `New Lead: [${projectType || "General Inquiry"}] from ${fullName}`,
@@ -47,36 +66,36 @@ export async function POST(req: Request) {
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
               <tr>
                 <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; width: 140px;">Client Name</td>
-                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px; font-weight: 600;">${fullName}</td>
+                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px; font-weight: 600;">${safe.fullName}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Client Email</td>
                 <td style="padding: 10px 0; font-size: 15px;">
-                  <a href="mailto:${email}" style="color: #60a5fa; text-decoration: none; font-weight: 500;">${email}</a>
+                  <a href="mailto:${safe.email}" style="color: #60a5fa; text-decoration: none; font-weight: 500;">${safe.email}</a>
                 </td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Project Type</td>
                 <td style="padding: 10px 0; font-size: 15px;">
                   <span style="display: inline-block; background: rgba(99, 102, 241, 0.15); color: #a5b4fc; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(99, 102, 241, 0.3);">
-                    ${projectType || "General Inquiry"}
+                    ${safe.projectType}
                   </span>
                 </td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Budget Range</td>
-                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px;">${budget || "Not specified"}</td>
+                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px;">${safe.budget}</td>
               </tr>
             </table>
 
             <div style="background: #0f1426; padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #6366f1;">
               <p style="margin: 0 0 8px 0; color: #94a3b8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Message Details:</p>
-              <p style="margin: 0; color: #e2e8f0; font-size: 14px; line-height: 1.65; white-space: pre-wrap;">${message}</p>
+              <p style="margin: 0; color: #e2e8f0; font-size: 14px; line-height: 1.65; white-space: pre-wrap;">${safe.message}</p>
             </div>
 
             <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #64748b; text-align: center;">
               This notification was generated from the contact form at Runtime Services.<br />
-              Hit <strong>Reply</strong> to respond directly to <strong>${email}</strong>.
+              Hit <strong>Reply</strong> to respond directly to <strong>${safe.email}</strong>.
             </div>
           </div>
         `,
@@ -86,19 +105,13 @@ export async function POST(req: Request) {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Resend API error:", data);
-      return NextResponse.json(
-        { error: data.message || "Failed to send email through provider." },
-        { status: response.status }
-      );
+      console.error("Resend API error:", response.status, data);
+      return NextResponse.json({ error: SEND_FAILED_MESSAGE }, { status: 502 });
     }
 
     return NextResponse.json({ success: true, id: data.id });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Contact API route unexpected error:", err);
-    return NextResponse.json(
-      { error: "An unexpected error occurred while processing your request." },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: SEND_FAILED_MESSAGE }, { status: 500 });
   }
 }

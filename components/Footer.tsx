@@ -64,7 +64,7 @@ export function Footer() {
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
-                    href="#services"
+                    href="/#services"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Web Development
@@ -72,7 +72,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#services"
+                    href="/#services"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Mobile Apps
@@ -80,7 +80,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#services"
+                    href="/#services"
                     className="hover:text-white transition-colors duration-200"
                   >
                     UI/UX Design
@@ -88,7 +88,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#services"
+                    href="/#services"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Custom Software
@@ -105,7 +105,7 @@ export function Footer() {
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
-                    href="#stats"
+                    href="/#stats"
                     className="hover:text-white transition-colors duration-200"
                   >
                     About Us
@@ -113,7 +113,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#process"
+                    href="/#process"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Our Process
@@ -121,7 +121,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="#portfolio"
+                    href="/#portfolio"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Portfolio
@@ -129,7 +129,7 @@ export function Footer() {
                 </li>
                 {/* <li>
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Careers
@@ -146,23 +146,23 @@ export function Footer() {
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Contact
                   </Link>
                 </li>
-                {/* <li>
+                <li>
                   <Link
-                    href="#contact"
+                    href="/privacy"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Privacy Policy
                   </Link>
-                </li> */}
+                </li>
                 {/* <li>
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     className="hover:text-white transition-colors duration-200"
                   >
                     Terms of Service
@@ -178,19 +178,19 @@ export function Footer() {
           {/* Bottom Policy Links */}
           {/* <div className="flex items-center gap-6">
             <Link
-              href="#contact"
+              href="/#contact"
               className="hover:text-slate-300 transition-colors duration-200"
             >
               Privacy
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className="hover:text-slate-300 transition-colors duration-200"
             >
               Terms
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className="hover:text-slate-300 transition-colors duration-200"
             >
               Cookies

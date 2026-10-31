@@ -4,25 +4,28 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, ChevronDown, CheckCircle2 } from "lucide-react";
 
+const PROJECT_TYPE_OPTIONS = [
+  "Website Development",
+  "Mobile App Development",
+  "UI/UX Design",
+  "Frontend Development",
+  "Backend Development",
+  "Vendor Credit Solutions",
+  "Custom Software / Other",
+];
+
 interface ContactProps {
   selectedService?: string;
+  // Increments each time a service is picked elsewhere on the page (even the same one again)
+  selectionCount?: number;
   onServiceChange?: (service: string) => void;
 }
 
 export function Contact({
   selectedService,
+  selectionCount = 0,
   onServiceChange,
 }: ContactProps = {}) {
-  const projectTypeOptions = [
-    "Website Development",
-    "Mobile App Development",
-    "UI/UX Design",
-    "Frontend Development",
-    "Backend Development",
-    "Vendor Credit Solutions",
-    "Custom Software / Other",
-  ];
-
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -36,11 +39,11 @@ export function Contact({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Adjust state during render when selectedService prop changes (React recommended pattern: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
-  const [prevSelectedService, setPrevSelectedService] = useState(selectedService);
-  if (selectedService && selectedService !== prevSelectedService) {
-    setPrevSelectedService(selectedService);
-    if (projectTypeOptions.includes(selectedService)) {
+  // Adjust state during render when a new service selection comes in (React recommended pattern: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
+  const [prevSelectionCount, setPrevSelectionCount] = useState(selectionCount);
+  if (selectionCount !== prevSelectionCount) {
+    setPrevSelectionCount(selectionCount);
+    if (selectedService && PROJECT_TYPE_OPTIONS.includes(selectedService)) {
       setFormData((prev) => ({ ...prev, projectType: selectedService }));
       setHighlightService(true);
     }
@@ -52,26 +55,6 @@ export function Contact({
     const timer = setTimeout(() => setHighlightService(false), 2500);
     return () => clearTimeout(timer);
   }, [highlightService]);
-
-  // Listen for global custom events
-  useEffect(() => {
-    const handleServiceEvent = (e: Event) => {
-      const customEvent = e as CustomEvent<string>;
-      if (
-        customEvent.detail &&
-        projectTypeOptions.includes(customEvent.detail)
-      ) {
-        setFormData((prev) => ({ ...prev, projectType: customEvent.detail }));
-        setHighlightService(true);
-        onServiceChange?.(customEvent.detail);
-      }
-    };
-
-    window.addEventListener("select-service", handleServiceEvent);
-    return () => {
-      window.removeEventListener("select-service", handleServiceEvent);
-    };
-  }, [onServiceChange]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -239,23 +222,6 @@ export function Contact({
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37h2.78V10.9H6.46M7.85 6.2a1.62 1.62 0 1 0 1.62 1.62A1.62 1.62 0 0 0 7.85 6.2z" />
                 </svg>
               </a>
-
-              {/* X (formerly Twitter) */}
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X (formerly Twitter)"
-                className="w-10 h-10 rounded-full bg-[#0a0f1d] border border-white/10 hover:border-white/50 hover:bg-[#111933] text-slate-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-md"
-              >
-                <svg
-                  className="w-4 h-4 fill-current"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
             </div>
           </motion.div>
 
@@ -347,7 +313,7 @@ export function Contact({
                           : "border-white/[0.06]"
                       }`}
                     >
-                      {projectTypeOptions.map((opt) => (
+                      {PROJECT_TYPE_OPTIONS.map((opt) => (
                         <option
                           key={opt}
                           value={opt}

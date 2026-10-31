@@ -61,13 +61,7 @@ interface TechStackProps {
 
 export function TechStack({ onSelectService }: TechStackProps = {}) {
   const handleSelectCustomStack = () => {
-    const targetService = "Custom Software / Other";
-    onSelectService?.(targetService);
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-service", { detail: targetService })
-      );
-    }
+    onSelectService?.("Custom Software / Other");
   };
   const containerVariants = {
     hidden: { opacity: 0 },
