@@ -52,13 +52,9 @@
 }
 
 /*
-  SCROLLBAR FIX:
-  - overflow-x: clip (NOT hidden) on html only.
-    'clip' is a true visual clip that does NOT create a scroll container or
-    promote overflow-y to 'auto'. This prevents a second scroll context from forming.
-  - scrollbar-width and ::-webkit-scrollbar are kept ONLY on html.
-    Setting both on both html and body creates competing scroll registrations.
-  - body has NO overflow rules — it inherits scroll behavior from html/document.
+  SCROLLBAR & VIEWPORT PROTECTION:
+  - overflow-x: clip on html and body prevents horizontal overflow without breaking sticky/fixed or creating competing scrollbars.
+  - On mobile screens, explicitly enforce max-width: 100vw and overflow-x: hidden to eliminate any sideways swipe/jitter.
 */
 html {
   overflow-x: clip;
@@ -84,6 +80,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
 }
 
 /* Single scrollbar definition — only on the document root (:root = html) */

@@ -19,7 +19,8 @@ import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.runtimeservices.online"),
   title: "Runtime Services | We Build Digital Excellence for Modern Businesses",
-  description: "Runtime Services is a leading digital agency creating custom development solutions, clean UX/UI designs, and high-performance software engineering for modern businesses.",
+  description:
+    "Runtime Services is a leading digital agency creating custom development solutions, clean UX/UI designs, and high-performance software engineering for modern businesses.",
 };
 
 export default function RootLayout({
