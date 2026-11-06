@@ -184,9 +184,9 @@ export async function POST(req: Request) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const adminEmail = process.env.ADMIN_EMAIL || "runtimeservices24@gmail.com";
-    const fromEmail =
-      process.env.CONTACT_FROM_EMAIL ||
-      "Runtime Services Contact <contact@runtimeservices.online>";
+    const defaultFrom = "Runtime Services Contact <onboarding@resend.dev>";
+    const configuredFrom = process.env.CONTACT_FROM_EMAIL;
+    let fromEmail = configuredFrom || defaultFrom;
 
     if (!apiKey) {
       console.error("RESEND_API_KEY is not set in environment variables");
@@ -201,74 +201,93 @@ export async function POST(req: Request) {
       message: escapeHtml(message),
     };
 
+    const emailHtml = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 28px; background: #070913; color: #f1f5f9; border-radius: 16px; border: 1px solid rgba(99, 102, 241, 0.2);">
+        <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #6366f1;">Runtime Services</span>
+          <h1 style="color: #ffffff; font-size: 22px; font-weight: 800; margin: 8px 0 0 0;">New Project Inquiry</h1>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+          <tr>
+            <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; width: 140px;">Client Name</td>
+            <td style="padding: 10px 0; color: #f8fafc; font-size: 15px; font-weight: 600;">${safe.fullName}</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Client Email</td>
+            <td style="padding: 10px 0; font-size: 15px;">
+              <a href="mailto:${safe.email}" style="color: #60a5fa; text-decoration: none; font-weight: 500;">${safe.email}</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Project Type</td>
+            <td style="padding: 10px 0; font-size: 15px;">
+              <span style="display: inline-block; background: rgba(99, 102, 241, 0.15); color: #a5b4fc; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(99, 102, 241, 0.3);">
+                ${safe.projectType}
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Budget Range</td>
+            <td style="padding: 10px 0; color: #f8fafc; font-size: 15px;">${safe.budget}</td>
+          </tr>
+        </table>
+
+        <div style="background: #0f1426; padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #6366f1;">
+          <p style="margin: 0 0 8px 0; color: #94a3b8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Message Details:</p>
+          <p style="margin: 0; color: #e2e8f0; font-size: 14px; line-height: 1.65; white-space: pre-wrap;">${safe.message}</p>
+        </div>
+
+        <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #64748b; text-align: center;">
+          This notification was generated from the contact form at Runtime Services.<br />
+          Hit <strong>Reply</strong> to respond directly to <strong>${safe.email}</strong>.
+        </div>
+      </div>
+    `;
+
+    const sendLeadEmail = async (sender: string) => {
+      return fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          from: sender,
+          to: [adminEmail],
+          reply_to: email,
+          subject: `New Lead: [${projectType || "General Inquiry"}] from ${fullName}`,
+          html: emailHtml,
+        }),
+      });
+    };
+
     // Send email using Resend REST API (no extra npm packages required)
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [adminEmail],
-        reply_to: email,
-        subject: `New Lead: [${projectType || "General Inquiry"}] from ${fullName}`,
-        html: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 28px; background: #070913; color: #f1f5f9; border-radius: 16px; border: 1px solid rgba(99, 102, 241, 0.2);">
-            <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-              <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #6366f1;">Runtime Services</span>
-              <h1 style="color: #ffffff; font-size: 22px; font-weight: 800; margin: 8px 0 0 0;">New Project Inquiry</h1>
-            </div>
+    let response = await sendLeadEmail(fromEmail);
+    let data = await response.json();
 
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-              <tr>
-                <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; width: 140px;">Client Name</td>
-                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px; font-weight: 600;">${safe.fullName}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Client Email</td>
-                <td style="padding: 10px 0; font-size: 15px;">
-                  <a href="mailto:${safe.email}" style="color: #60a5fa; text-decoration: none; font-weight: 500;">${safe.email}</a>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Project Type</td>
-                <td style="padding: 10px 0; font-size: 15px;">
-                  <span style="display: inline-block; background: rgba(99, 102, 241, 0.15); color: #a5b4fc; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid rgba(99, 102, 241, 0.3);">
-                    ${safe.projectType}
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase;">Budget Range</td>
-                <td style="padding: 10px 0; color: #f8fafc; font-size: 15px;">${safe.budget}</td>
-              </tr>
-            </table>
-
-            <div style="background: #0f1426; padding: 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #6366f1;">
-              <p style="margin: 0 0 8px 0; color: #94a3b8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Message Details:</p>
-              <p style="margin: 0; color: #e2e8f0; font-size: 14px; line-height: 1.65; white-space: pre-wrap;">${safe.message}</p>
-            </div>
-
-            <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #64748b; text-align: center;">
-              This notification was generated from the contact form at Runtime Services.<br />
-              Hit <strong>Reply</strong> to respond directly to <strong>${safe.email}</strong>.
-            </div>
-          </div>
-        `,
-      }),
-    });
-
-    const data = await response.json();
+    // If configured domain failed (e.g. 403 Forbidden because custom domain is not yet verified in Resend),
+    // automatically fallback to Resend's default verified sandbox domain so the lead is never lost.
+    if (!response.ok && fromEmail !== defaultFrom) {
+      console.warn(
+        `Failed to send from '${fromEmail}' (${response.status}). Retrying with fallback '${defaultFrom}'...`,
+        data
+      );
+      fromEmail = defaultFrom;
+      response = await sendLeadEmail(defaultFrom);
+      data = await response.json();
+    }
 
     if (!response.ok) {
       console.error("Resend API error:", response.status, data);
       return NextResponse.json({ error: SEND_FAILED_MESSAGE }, { status: 502 });
     }
 
-    // Lead is delivered; now confirm receipt to the client. A failure here is
-    // only logged, since the inquiry itself already reached us.
-    await sendClientAutoReply({ apiKey, fromEmail, adminEmail, fullName, email, projectType });
+    // Lead is delivered; now confirm receipt to the client if using a custom verified domain.
+    // Note: Resend's sandbox domain (onboarding@resend.dev) restricts delivery to account owner only.
+    if (!fromEmail.includes("resend.dev")) {
+      await sendClientAutoReply({ apiKey, fromEmail, adminEmail, fullName, email, projectType });
+    }
 
     return NextResponse.json({ success: true, id: data.id });
   } catch (err: unknown) {
