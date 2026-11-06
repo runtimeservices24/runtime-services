@@ -7,16 +7,32 @@ import { ScrollRevealWrapper } from "./ScrollRevealWrapper";
 
 const projects = [
   {
-    image: "/assets/images/project_1.png",
-    tags: ["NEXT.JS", "NODE.JS", "AWS"],
-    title: "Lumina Fintech Dashboard",
-    description: "A comprehensive financial management platform for global startups, featuring real-time analytics and automated reporting.",
+    image: "/assets/images/project_crm.jpg",
+    tags: ["MOBILE APP", "CRM", "PIPELINE ANALYTICS", "REAL-TIME SYNC"],
+    title: "Nexus Enterprise Mobile CRM",
+    description:
+      "A cross-platform mobile CRM app engineered for distributed sales teams, featuring real-time deal pipelines, customer relationship history, lead scoring, and offline-first mobile synchronization.",
   },
   {
-    image: "/assets/images/project_2.png",
-    tags: ["FLUTTER", "FIREBASE", "STRIPE"],
-    title: "Velvet E-commerce App",
-    description: "A premium mobile shopping experience for luxury brands, optimized for high-conversion rates and smooth checkout.",
+    image: "/assets/images/project_invoice.jpg",
+    tags: ["MOBILE APP", "FINTECH", "DEBIT & CREDIT NOTES", "MULTI-DASHBOARD"],
+    title: "LedgerFlow Invoicing & Billing Suite",
+    description:
+      "A robust enterprise mobile invoice management system featuring role-based financial dashboards, automated debit note and credit note issuance, tax calculations, and instant payment tracking.",
+  },
+  {
+    image: "/assets/images/project_ecommerce.jpg",
+    tags: ["WEB PLATFORM", "E-COMMERCE", "FASHION & APPAREL", "STRIPE"],
+    title: "Aura Thread Apparel E-Store",
+    description:
+      "A modern, high-conversion direct-to-consumer fashion eCommerce platform with dynamic size and fabric filters, interactive lookbook galleries, inventory management, and a frictionless checkout flow.",
+  },
+  {
+    image: "/assets/images/project_visa.jpg",
+    tags: ["WEB PORTAL", "TRAVEL TECH", "VISA GUIDANCE", "INTERACTIVE MAPS"],
+    title: "VisaCompass Global Travel & Visa Portal",
+    description:
+      "An intelligent travel advisory and visa guidance platform guiding travelers through country-by-country visa application pathways, requirement checklists, document tracking, and embassy interview preparation.",
   },
 ];
 
@@ -48,7 +64,7 @@ export function Portfolio() {
             </motion.h2>
           </div>
           
-          {/* <motion.div
+          <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -58,9 +74,9 @@ export function Portfolio() {
               href="#contact"
               className="text-sm font-semibold text-slate-300 hover:text-indigo-400 transition-colors duration-300 border-b border-slate-700 hover:border-indigo-400 pb-1"
             >
-              View All Case Studies
+              Start Your Project With Us →
             </Link>
-          </motion.div> */}
+          </motion.div>
         </div>
 
         {/* Projects Grid */}
@@ -68,12 +84,12 @@ export function Portfolio() {
           {projects.map((project, index) => (
             <ScrollRevealWrapper key={index} className="group">
               {/* Project Card */}
-              <div className="relative rounded-2xl overflow-hidden bg-[#070913]/30 border border-white/[0.04] hover:border-indigo-500/25 transition-all duration-500 shadow-xl">
+              <div className="relative rounded-2xl overflow-hidden bg-[#070913]/40 border border-white/[0.04] hover:border-indigo-500/25 transition-all duration-500 shadow-xl flex flex-col h-full">
                 
                 {/* Image Container with aspect ratio */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-2xl">
+                <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-2xl bg-[#090d19]">
                   {/* Subtle hover gradient overlay */}
-                  <div className="absolute inset-0 bg-[#02020a]/10 group-hover:bg-transparent transition-colors duration-500 z-10" />
+                  <div className="absolute inset-0 bg-[#02020a]/15 group-hover:bg-transparent transition-colors duration-500 z-10" />
                   
                   <Image
                     src={project.image}
@@ -85,7 +101,7 @@ export function Portfolio() {
                 </div>
 
                 {/* Content Container */}
-                <div className="p-8 sm:p-10">
+                <div className="p-8 sm:p-10 flex flex-col flex-grow">
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag, tIndex) => (
@@ -104,7 +120,7 @@ export function Portfolio() {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+                  <p className="text-slate-400 text-sm sm:text-base leading-relaxed flex-grow">
                     {project.description}
                   </p>
                 </div>
