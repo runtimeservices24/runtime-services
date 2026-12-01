@@ -46,20 +46,20 @@ export function Stats() {
     <section
       ref={sectionRef}
       id="stats"
-      className="relative z-10 py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]"
+      className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <ScrollRevealWrapper className="grid lg:grid-cols-12 gap-16 items-center">
+        <ScrollRevealWrapper className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left side: Stats grid (staggered columns with odometer reels) */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 items-start"
+            className="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-6 items-start"
           >
             {/* Column 1 (Left) */}
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-3.5 sm:space-y-6">
               {/* Card 1 */}
               <motion.div
                 variants={fadeInUp}
@@ -71,9 +71,9 @@ export function Stats() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(59, 130, 246, 0.18)"
-                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#0c1630] to-[#04061a] border border-blue-950/40 group transition-all duration-300"
+                  className="glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-center items-center text-center h-[155px] sm:h-[220px] bg-gradient-to-br from-[#0c1630] to-[#04061a] border border-blue-950/40 group transition-all duration-300"
                 >
-                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-blue-500 mb-2 transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative z-10 text-3xl sm:text-5xl font-black text-blue-500 mb-1.5 sm:mb-2 transition-transform duration-300 group-hover:scale-105">
                     <OdometerCounter value="1+" />
                   </div>
                   <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
@@ -93,9 +93,9 @@ export function Stats() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(168, 85, 247, 0.18)"
-                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
+                  className="glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-center items-center text-center h-[175px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
                 >
-                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-purple-400 mb-2 transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative z-10 text-3xl sm:text-5xl font-black text-purple-400 mb-1.5 sm:mb-2 transition-transform duration-300 group-hover:scale-105">
                     <OdometerCounter value="5+" />
                   </div>
                   <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
@@ -108,7 +108,7 @@ export function Stats() {
             {/* Column 2 (Right) with subtle scroll parallax */}
             <motion.div
               style={prefersReduced ? undefined : { y: rightColumnY }}
-              className="space-y-4 sm:space-y-6 mt-10 lg:mt-16"
+              className="space-y-3.5 sm:space-y-6 mt-6 sm:mt-10 lg:mt-16"
             >
               {/* Card 2 */}
               <motion.div
@@ -121,9 +121,9 @@ export function Stats() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(255, 255, 255, 0.12)"
-                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
+                  className="glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-center items-center text-center h-[175px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
                 >
-                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-white mb-2 transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative z-10 text-3xl sm:text-5xl font-black text-white mb-1.5 sm:mb-2 transition-transform duration-300 group-hover:scale-105">
                     <OdometerCounter value="99%" />
                   </div>
                   <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
@@ -143,9 +143,9 @@ export function Stats() {
               >
                 <SpotlightCard
                   spotlightColor="rgba(99, 102, 241, 0.18)"
-                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#1a0e3c] to-[#04061a] border border-purple-950/40 group transition-all duration-300"
+                  className="glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl flex flex-col justify-center items-center text-center h-[155px] sm:h-[220px] bg-gradient-to-br from-[#1a0e3c] to-[#04061a] border border-purple-950/40 group transition-all duration-300"
                 >
-                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-blue-500 mb-2 transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative z-10 text-3xl sm:text-5xl font-black text-blue-500 mb-1.5 sm:mb-2 transition-transform duration-300 group-hover:scale-105">
                     <OdometerCounter value="24/7" />
                   </div>
                   <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">

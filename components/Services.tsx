@@ -85,11 +85,11 @@ export function Services({ onSelectService }: ServicesProps = {}) {
   return (
     <section
       id="services"
-      className="relative z-10 py-24 border-t border-white/5 bg-[#02020a]"
+      className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#02020a]"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -99,7 +99,7 @@ export function Services({ onSelectService }: ServicesProps = {}) {
           >
             OUR EXPERTISE
           </motion.div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-4 sm:mb-6">
             <MaskedLineReveal>Comprehensive Software Solutions</MaskedLineReveal>
           </h2>
           <motion.p
@@ -128,7 +128,7 @@ export function Services({ onSelectService }: ServicesProps = {}) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
         >
           {services.map((service) => {
             const IconComponent = service.icon;
@@ -157,13 +157,13 @@ export function Services({ onSelectService }: ServicesProps = {}) {
                 >
                   <SpotlightCard
                     spotlightColor={service.spotlight}
-                    className="glass-panel p-8 sm:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] group-hover:border-indigo-500/30 group-hover:bg-[#0a0d1e]/80 flex flex-col items-start text-left h-full transition-all duration-300"
+                    className="glass-panel p-6 sm:p-8 md:p-10 rounded-2xl bg-[#070913]/55 border border-white/[0.04] group-hover:border-indigo-500/30 group-hover:bg-[#0a0d1e]/80 flex flex-col items-start text-left h-full transition-all duration-300"
                   >
                     {/* Subtle top-corner gradient line */}
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-indigo-500/0 to-transparent group-hover:via-indigo-500/50 transition-all duration-500" />
 
                     {/* Icon */}
-                    <div className="relative z-10 mb-7 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] group-hover:border-indigo-400/30 group-hover:scale-110 transition-all duration-300">
+                    <div className="relative z-10 mb-5 sm:mb-7 p-2.5 sm:p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] group-hover:border-indigo-400/30 group-hover:scale-110 transition-all duration-300">
                       <IconComponent
                         size={28}
                         className={`stroke-[1.5] ${service.iconColor}`}
@@ -176,7 +176,7 @@ export function Services({ onSelectService }: ServicesProps = {}) {
                     </h3>
 
                     {/* Description */}
-                    <p className="relative z-10 text-slate-400 text-sm sm:text-base leading-relaxed mb-6 flex-grow">
+                    <p className="relative z-10 text-slate-400 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 flex-grow">
                       {service.description}
                     </p>
 

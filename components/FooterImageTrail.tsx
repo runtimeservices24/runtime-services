@@ -57,7 +57,7 @@ export function FooterImageTrail() {
       onMouseLeave={() => {
         lastPosRef.current = { x: -999, y: -999 };
       }}
-      className="relative w-full overflow-hidden rounded-3xl border border-white/[0.06] bg-gradient-to-b from-[#060916] to-[#02020a] py-10 sm:py-14 px-4 select-none mb-10"
+      className="hidden md:block relative w-full overflow-hidden rounded-3xl border border-white/[0.06] bg-gradient-to-b from-[#060916] to-[#02020a] py-10 sm:py-14 px-4 select-none mb-10"
     >
       {/* Floating Cursor Trail Previews (desktop pointer only) */}
       <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">

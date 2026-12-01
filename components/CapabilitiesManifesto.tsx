@@ -109,7 +109,7 @@ export function CapabilitiesManifesto() {
     <section
       ref={containerRef}
       aria-label="Capabilities overview"
-      className="relative z-10 py-24 sm:py-32 border-t border-white/5 bg-[#02020a] overflow-hidden"
+      className="relative z-10 py-12 sm:py-20 md:py-32 border-t border-white/5 bg-[#02020a] overflow-hidden"
     >
       {/* Subtle ambient glow */}
       <div
@@ -123,7 +123,7 @@ export function CapabilitiesManifesto() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#5c64ec] mb-8"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#5c64ec] mb-5 sm:mb-8"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
           <span>WHAT YOU GET</span>

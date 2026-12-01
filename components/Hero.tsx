@@ -49,7 +49,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative z-10 pt-24 pb-20 md:pt-32 md:pb-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 overflow-x-clip">
+    <section className="relative z-10 pt-24 pb-10 md:pt-32 md:pb-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16 overflow-x-clip">
       {/* Subtle architectural background grid */}
       <div
         className="absolute inset-0 bg-grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none"
@@ -57,7 +57,7 @@ export function Hero() {
       />
 
       {/* Hero Left Content */}
-      <div className="flex-1 space-y-8 relative z-10">
+      <div className="flex-1 space-y-6 md:space-y-8 relative z-10">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -168,7 +168,7 @@ export function Hero() {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1.05, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         style={{ perspective: 1100 }}
-        className="flex-1 relative w-full flex justify-center items-center z-10 py-6"
+        className="flex-1 relative w-full flex justify-center items-center z-10 py-2 md:py-6"
       >
         {/* Decorative glowing backdrops behind image */}
         <div

@@ -123,21 +123,21 @@ export function Contact({
   return (
     <section
       id="contact"
-      className="relative z-10 py-24 sm:py-32 border-t border-white/5 bg-[#02020a]"
+      className="relative z-10 py-12 sm:py-20 md:py-32 border-t border-white/5 bg-[#02020a]"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Heading & Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col justify-center space-y-8"
+            className="lg:col-span-5 flex flex-col justify-center space-y-5 sm:space-y-8"
           >
             {/* Eyebrow / Tag */}
             <div>
@@ -266,9 +266,9 @@ export function Contact({
           >
             <SpotlightCard
               spotlightColor="rgba(99, 102, 241, 0.14)"
-              className="group relative rounded-3xl p-7 sm:p-10 md:p-11 bg-[#090d19]/90 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/25"
+              className="group relative rounded-3xl p-5 sm:p-10 md:p-11 bg-[#090d19]/90 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/25"
             >
-              <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+              <form onSubmit={handleSubmit} className="relative z-10 space-y-5 sm:space-y-6">
                 {/* Honeypot field: off-screen and skipped by keyboard/screen readers, so only bots fill it */}
                 <div aria-hidden="true" className="absolute -left-[10000px] w-px h-px overflow-hidden">
                   <label htmlFor="website">Website</label>

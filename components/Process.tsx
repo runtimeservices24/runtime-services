@@ -35,11 +35,11 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative z-10 py-24 border-t border-white/5 bg-[#02020a]"
+      className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#02020a]"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export function Process() {
           >
             WORKFLOW
           </motion.div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-2 sm:mb-6">
             <MaskedLineReveal>Our Proven Process</MaskedLineReveal>
           </h2>
         </div>
@@ -84,7 +84,7 @@ export function Process() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-6 relative z-10"
+            className="grid grid-cols-1 md:grid-cols-5 gap-7 sm:gap-10 md:gap-6 relative z-10"
           >
             {steps.map((step, index) => (
               <motion.div
@@ -103,7 +103,7 @@ export function Process() {
                 className="flex flex-col items-center md:items-start text-center md:text-left group"
               >
                 {/* Step Badge / Circle */}
-                <div className="relative mb-6">
+                <div className="relative mb-3.5 md:mb-6">
                   {/* Outer breathing ring */}
                   <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 opacity-0 group-hover:opacity-100 blur transition-all duration-500" />
 

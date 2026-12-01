@@ -71,7 +71,7 @@ export function ConversationalCTA() {
     <section
       ref={sectionRef}
       aria-label="Start a conversation"
-      className="relative z-10 py-24 sm:py-32 border-t border-white/5 bg-[#03030f]/75 overflow-hidden"
+      className="relative z-10 py-12 sm:py-20 md:py-32 border-t border-white/5 bg-[#03030f]/75 overflow-hidden"
     >
       {/* Ambient glows */}
       <div
@@ -80,10 +80,10 @@ export function ConversationalCTA() {
       />
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 relative">
-        <div className="rounded-3xl border border-white/[0.08] bg-[#070a18]/80 backdrop-blur-xl p-8 sm:p-12 md:p-14 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="rounded-3xl border border-white/[0.08] bg-[#070a18]/80 backdrop-blur-xl p-6 sm:p-12 md:p-14 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Left: Big Editorial Prompt */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Open for a Quick Chat</span>
@@ -106,7 +106,7 @@ export function ConversationalCTA() {
             </div>
 
             {/* Right: Animated Live-Chat Sequence */}
-            <div className="lg:col-span-6 flex flex-col items-start space-y-3.5 min-h-[240px] justify-center">
+            <div className="lg:col-span-6 flex flex-col items-start space-y-3 sm:space-y-3.5 min-h-[190px] sm:min-h-[240px] justify-center">
               {/* Bubble 1 */}
               <AnimatePresence>
                 {activeStage >= 2 && (

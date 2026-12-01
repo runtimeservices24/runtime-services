@@ -305,9 +305,9 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
       <div
         className={`${
           prefersReduced ? "block" : "block lg:hidden"
-        } py-24 max-w-7xl mx-auto px-6 md:px-12`}
+        } py-12 sm:py-16 md:py-24 max-w-7xl mx-auto px-6 md:px-12`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
           <div>
             <div className="text-xs font-bold uppercase tracking-widest text-[#5c64ec] mb-3">
               PORTFOLIO
@@ -325,7 +325,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
           {projects.map((project) => (
             <ScrollRevealWrapper key={project.id} className="group">
               <SpotlightCard
@@ -346,7 +346,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
                   />
                 </div>
 
-                <div className="relative z-10 p-7 sm:p-8 flex flex-col flex-grow">
+                <div className="relative z-10 p-5 sm:p-8 flex flex-col flex-grow">
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.map((tag) => (
                       <span

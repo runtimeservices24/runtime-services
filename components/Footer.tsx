@@ -7,9 +7,9 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-white/5 bg-[#02020a] text-slate-400">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-8 md:pt-16 md:pb-12">
         {/* Main Footer Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 md:pb-16">
           {/* Brand Info Column */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
