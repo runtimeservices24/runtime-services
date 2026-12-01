@@ -2,14 +2,14 @@
 
 import React, { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { Zap, Smartphone, Sparkles, ShieldCheck } from "lucide-react";
+import { Zap, Smartphone, PenTool, ShieldCheck } from "lucide-react";
 
 type Token =
   | { type: "word"; text: string }
   | {
       type: "badge";
       label: string;
-      icon: "zap" | "phone" | "sparkles" | "shield";
+      icon: "zap" | "phone" | "design" | "shield";
       accent: string;
     };
 
@@ -24,7 +24,7 @@ const MANIFESTO_TOKENS: Token[] = [
   { type: "badge", label: "iOS & Android", icon: "phone", accent: "text-cyan-300 border-cyan-500/35 bg-cyan-500/15" },
   { type: "word", text: "high-converting" },
   { type: "word", text: "interfaces," },
-  { type: "badge", label: "UI/UX Craft", icon: "sparkles", accent: "text-purple-300 border-purple-500/35 bg-purple-500/15" },
+  { type: "badge", label: "UI/UX Craft", icon: "design", accent: "text-purple-300 border-purple-500/35 bg-purple-500/15" },
   { type: "word", text: "and" },
   { type: "word", text: "reliable" },
   { type: "word", text: "production" },
@@ -40,7 +40,7 @@ const MANIFESTO_TOKENS: Token[] = [
 const BADGE_ICONS = {
   zap: Zap,
   phone: Smartphone,
-  sparkles: Sparkles,
+  design: PenTool,
   shield: ShieldCheck,
 };
 
@@ -74,7 +74,7 @@ function ScrubBadge({
   range,
 }: {
   label: string;
-  icon: "zap" | "phone" | "sparkles" | "shield";
+  icon: "zap" | "phone" | "design" | "shield";
   accent: string;
   progress: MotionValue<number>;
   range: [number, number];

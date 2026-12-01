@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { MessageCircle, ArrowRight, Sparkles } from "lucide-react";
+import { MessageCircle, ArrowRight, Send } from "lucide-react";
 import { MagneticWrapper, MaskedLineReveal, RollingText } from "./MotionPrimitives";
 
 const WHATSAPP_URL =
@@ -172,7 +172,7 @@ export function ConversationalCTA() {
                         onClick={handleFocusContact}
                         className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-[0_4px_24px_rgba(99,102,241,0.35)] hover:shadow-[0_6px_30px_rgba(99,102,241,0.55)] transition-all duration-300"
                       >
-                        <Sparkles size={16} className="text-cyan-200" />
+                        <Send size={15} className="text-cyan-200" />
                         <RollingText text="Say Hello" />
                         <ArrowRight
                           size={16}
