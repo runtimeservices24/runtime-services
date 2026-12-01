@@ -87,7 +87,7 @@ export function Services({ onSelectService }: ServicesProps = {}) {
       id="services"
       className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#02020a]"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto px-6 md:px-10 xl:px-14 2xl:px-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <motion.div

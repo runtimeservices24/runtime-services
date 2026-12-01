@@ -53,7 +53,7 @@ export function FAQ() {
 
   return (
     <section id="faq" className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]">
-      <div className="max-w-3xl mx-auto px-6 md:px-12">
+      <div className="max-w-3xl xl:max-w-4xl 2xl:max-w-5xl mx-auto px-6 md:px-10">
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-12 md:mb-14">
           <motion.div

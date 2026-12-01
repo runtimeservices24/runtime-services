@@ -117,7 +117,7 @@ export function CapabilitiesManifesto() {
         aria-hidden="true"
       />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12 text-center relative">
+      <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-6 md:px-10 xl:px-14 text-center relative">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

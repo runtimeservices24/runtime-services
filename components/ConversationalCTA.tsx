@@ -79,7 +79,7 @@ export function ConversationalCTA() {
         aria-hidden="true"
       />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12 relative">
+      <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-[1400px] mx-auto px-6 md:px-10 xl:px-14 relative">
         <div className="rounded-3xl border border-white/[0.08] bg-[#070a18]/80 backdrop-blur-xl p-6 sm:p-12 md:p-14 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Left: Big Editorial Prompt */}

@@ -48,7 +48,7 @@ export function Stats() {
       id="stats"
       className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto px-6 md:px-10 xl:px-14 2xl:px-16">
         <ScrollRevealWrapper className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left side: Stats grid (staggered columns with odometer reels) */}
           <motion.div

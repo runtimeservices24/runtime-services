@@ -33,7 +33,7 @@ export function TechStack({ onSelectService }: TechStackProps = {}) {
 
   return (
     <section className="relative z-10 py-10 sm:py-16 md:py-24 border-t border-white/5 bg-[#02020a] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto px-4 sm:px-6 md:px-10 xl:px-14 2xl:px-16">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}

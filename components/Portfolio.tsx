@@ -180,7 +180,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
           className="hidden lg:block relative h-[280vh]"
         >
           <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-16">
-            <div className="max-w-7xl w-full mx-auto px-12 mb-10 flex items-end justify-between gap-6">
+            <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] w-full mx-auto px-6 md:px-10 xl:px-14 2xl:px-16 mb-10 flex items-end justify-between gap-6">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-[#5c64ec] mb-3">
                   PORTFOLIO
@@ -207,7 +207,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
 
             {/* Horizontal Sliding Track */}
             <div ref={trackWrapRef} className="w-full overflow-visible">
-              <div className="max-w-7xl mx-auto px-12">
+              <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto px-6 md:px-10 xl:px-14 2xl:px-16">
                 <motion.div
                   ref={trackRef}
                   style={{ x }}
@@ -216,7 +216,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
                   {projects.map((project) => (
                     <div
                       key={project.id}
-                      className="w-[540px] xl:w-[600px] shrink-0 group"
+                      className="w-[540px] xl:w-[600px] 2xl:w-[660px] shrink-0 group"
                     >
                       <SpotlightCard
                         onClick={() => setActiveProject(project)}
@@ -305,7 +305,7 @@ export function Portfolio({ onSelectService }: PortfolioProps = {}) {
       <div
         className={`${
           prefersReduced ? "block" : "block lg:hidden"
-        } py-12 sm:py-16 md:py-24 max-w-7xl mx-auto px-6 md:px-12`}
+        } py-12 sm:py-16 md:py-24 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto px-6 md:px-10 xl:px-14 2xl:px-16`}
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-14">
           <div>

@@ -49,7 +49,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative z-10 pt-24 pb-10 md:pt-32 md:pb-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16 overflow-x-clip">
+    <section className="relative z-10 pt-24 pb-10 md:pt-32 md:pb-32 px-6 md:px-10 xl:px-14 2xl:px-16 max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16 xl:gap-20 overflow-x-clip">
       {/* Subtle architectural background grid */}
       <div
         className="absolute inset-0 bg-grid-pattern opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none"
@@ -75,7 +75,7 @@ export function Hero() {
         </motion.div>
 
         {/* Heading with Masked Line Reveals */}
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl 2xl:text-[4.25rem] font-extrabold tracking-tight leading-[1.08]">
           <MaskedLineReveal immediate delay={0.05}>
             We Build
           </MaskedLineReveal>
@@ -94,7 +94,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed"
+          className="text-base sm:text-lg 2xl:text-xl text-slate-400 max-w-xl 2xl:max-w-2xl leading-relaxed"
         >
           We focus on solving complex technology challenges with custom
           development solutions. Let&apos;s create something high-performing,
@@ -183,7 +183,7 @@ export function Hero() {
         {/* 3D Tilted Showcase Frame */}
         <motion.div
           style={prefersReduced ? undefined : { rotateX, rotateY }}
-          className="relative w-full max-w-[460px] aspect-square will-change-transform"
+          className="relative w-full max-w-[460px] xl:max-w-[520px] 2xl:max-w-[580px] aspect-square will-change-transform"
         >
           <div className="animate-float relative w-full h-full rounded-3xl overflow-hidden shadow-[0_20px_70px_rgba(99,102,241,0.22)] border border-white/10 bg-[#070a19]">
             <Image
@@ -191,7 +191,7 @@ export function Hero() {
               alt="Technology Visualization - Cybernetic grid of data blocks and servers"
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 460px"
+              sizes="(max-width: 768px) 100vw, (max-width: 1536px) 520px, 580px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#02020a]/60 via-transparent to-transparent pointer-events-none" />

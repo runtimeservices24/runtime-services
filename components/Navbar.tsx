@@ -83,8 +83,8 @@ export function Navbar() {
       <div
         className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           scrolled
-            ? "max-w-7xl md:max-w-5xl bg-[#050814]/88 backdrop-blur-xl border-b md:border border-white/10 px-6 md:px-7 py-3.5 md:py-2.5 md:rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
-            : "max-w-7xl bg-transparent px-6 md:px-12 py-6"
+            ? "max-w-[1640px] md:max-w-5xl xl:max-w-6xl bg-[#050814]/88 backdrop-blur-xl border-b md:border border-white/10 px-6 md:px-7 py-3.5 md:py-2.5 md:rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+            : "max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1640px] bg-transparent px-6 md:px-10 xl:px-14 2xl:px-16 py-6"
         }`}
       >
         {/* Logo */}

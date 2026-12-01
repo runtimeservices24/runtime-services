@@ -84,7 +84,7 @@ export function Testimonials() {
       id="testimonials"
       className="relative z-10 py-12 sm:py-16 md:py-24 border-t border-white/5 bg-[#02020a] overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
+      <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-6 md:px-10 xl:px-14">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-14">
           <motion.div
