@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { CopyEmailPill, MagneticWrapper, RollingText } from "./MotionPrimitives";
 
 const NAV_LINKS = [
   { id: "services", label: "Services" },
@@ -73,13 +74,19 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         scrolled
-          ? "bg-[#02020a]/80 backdrop-blur-md border-b border-white/5 py-4"
-          : "bg-transparent py-6"
+          ? "top-0 md:top-3 px-0 md:px-6"
+          : "top-0 px-0"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div
+        className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          scrolled
+            ? "max-w-7xl md:max-w-5xl bg-[#050814]/88 backdrop-blur-xl border-b md:border border-white/10 px-6 md:px-7 py-3.5 md:py-2.5 md:rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
+            : "max-w-7xl bg-transparent px-6 md:px-12 py-6"
+        }`}
+      >
         {/* Logo */}
         <Link href="/" className="relative z-50 flex items-center gap-3 group">
           <div className="relative flex items-center justify-center">
@@ -109,7 +116,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation links */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map(({ id, label }) => {
             const isActive = activeSection === id;
             return (
@@ -117,11 +124,11 @@ export function Navbar() {
                 key={id}
                 href={`#${id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors duration-200 ${
+                className={`group relative py-1 text-sm font-medium transition-colors duration-200 ${
                   isActive ? "text-white" : "text-slate-300 hover:text-white"
                 }`}
               >
-                {label}
+                <RollingText text={label} hoverClassName="text-indigo-300" />
                 {/* Active indicator slides between links */}
                 {isActive && (
                   <motion.span
@@ -135,14 +142,17 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:flex items-center">
-          <Link
-            href="#contact"
-            className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:shadow-[0_0_30px_rgba(99,102,241,0.45)] hover:scale-105"
-          >
-            Get in Touch
-          </Link>
+        {/* Right Actions: Quick Copy Email + CTA Button */}
+        <div className="hidden md:flex items-center gap-3">
+          <CopyEmailPill compact className="hidden lg:inline-flex" />
+          <MagneticWrapper strength={8}>
+            <Link
+              href="#contact"
+              className="group px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.25)] hover:shadow-[0_0_30px_rgba(99,102,241,0.45)] inline-flex items-center"
+            >
+              <RollingText text="Get in Touch" />
+            </Link>
+          </MagneticWrapper>
         </div>
 
         {/* Mobile Menu Button */}

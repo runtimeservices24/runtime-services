@@ -7,8 +7,10 @@ import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
 import { TechStack } from "@/components/TechStack";
 import { Services } from "@/components/Services";
+import { CapabilitiesManifesto } from "@/components/CapabilitiesManifesto";
 import { Process } from "@/components/Process";
 import { Portfolio } from "@/components/Portfolio";
+import { ConversationalCTA } from "@/components/ConversationalCTA";
 import { Contact } from "@/components/Contact";
 import { FAQ } from "@/components/FAQ";
 // import { Testimonials } from "@/components/Testimonials";
@@ -48,14 +50,20 @@ export default function Home() {
           {/* Comprehensive Software Solutions Section */}
           <Services onSelectService={handleSelectService} />
 
+          {/* Scroll-Scrubbed Capabilities Manifesto */}
+          <CapabilitiesManifesto />
+
           {/* Workflow / Process Section */}
           <Process />
 
           {/* Featured Projects / Portfolio Section */}
-          <Portfolio />
+          <Portfolio onSelectService={handleSelectService} />
 
           {/* Tech Stack Capabilities Section */}
           <TechStack onSelectService={handleSelectService} />
+
+          {/* Conversational Live-Chat CTA */}
+          <ConversationalCTA />
 
           {/* Client Testimonials Section */}
           {/* <Testimonials /> */}

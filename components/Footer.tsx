@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FooterImageTrail } from "./FooterImageTrail";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -180,6 +181,9 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Interactive Brand Showcase Trail */}
+        <FooterImageTrail />
 
         {/* Sub-Footer Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">

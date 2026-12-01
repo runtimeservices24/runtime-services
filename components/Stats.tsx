@@ -1,10 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ShieldCheck, Code } from "lucide-react";
 import { ScrollRevealWrapper } from "./ScrollRevealWrapper";
+import {
+  MaskedLineReveal,
+  OdometerCounter,
+  SpotlightCard,
+} from "./MotionPrimitives";
 
 export function Stats() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Gentle vertical parallax offset between the two stat columns on scroll
+  const rightColumnY = useTransform(scrollYProgress, [0, 1], [18, -28]);
+
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: {
@@ -19,17 +36,21 @@ export function Stats() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
+        staggerChildren: 0.14,
+        delayChildren: 0.08,
       },
     },
   };
 
   return (
-    <section id="stats" className="relative z-10 py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]">
+    <section
+      ref={sectionRef}
+      id="stats"
+      className="relative z-10 py-24 border-t border-white/5 bg-[#03030f]/60 backdrop-blur-[2px]"
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <ScrollRevealWrapper className="grid lg:grid-cols-12 gap-16 items-center">
-          {/* Left side: Stats grid (staggered columns) */}
+          {/* Left side: Stats grid (staggered columns with odometer reels) */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -42,70 +63,105 @@ export function Stats() {
               {/* Card 1 */}
               <motion.div
                 variants={fadeInUp}
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3, ease: "easeOut" } }}
-                className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#0c1630] to-[#04061a] border border-blue-950/40 relative overflow-hidden group transition-all duration-300"
+                whileHover={{
+                  y: -6,
+                  scale: 1.02,
+                  transition: { duration: 0.28, ease: "easeOut" },
+                }}
               >
-                <span className="text-4xl sm:text-5xl font-black text-blue-500 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  1+
-                </span>
-                <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
-                  Years of Experience
-                </span>
+                <SpotlightCard
+                  spotlightColor="rgba(59, 130, 246, 0.18)"
+                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#0c1630] to-[#04061a] border border-blue-950/40 group transition-all duration-300"
+                >
+                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-blue-500 mb-2 transition-transform duration-300 group-hover:scale-105">
+                    <OdometerCounter value="1+" />
+                  </div>
+                  <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
+                    Years of Experience
+                  </span>
+                </SpotlightCard>
               </motion.div>
 
               {/* Card 3 */}
               <motion.div
                 variants={fadeInUp}
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3, ease: "easeOut" } }}
-                className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 relative overflow-hidden group transition-all duration-300"
+                whileHover={{
+                  y: -6,
+                  scale: 1.02,
+                  transition: { duration: 0.28, ease: "easeOut" },
+                }}
               >
-                <span className="text-4xl sm:text-5xl font-black text-purple-400 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  5+
-                </span>
-                <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
-                  Projects Delivered
-                </span>
+                <SpotlightCard
+                  spotlightColor="rgba(168, 85, 247, 0.18)"
+                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
+                >
+                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-purple-400 mb-2 transition-transform duration-300 group-hover:scale-105">
+                    <OdometerCounter value="5+" />
+                  </div>
+                  <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
+                    Projects Delivered
+                  </span>
+                </SpotlightCard>
               </motion.div>
             </div>
 
-            {/* Column 2 (Right) */}
-            <div className="space-y-4 sm:space-y-6 mt-10 lg:mt-16">
+            {/* Column 2 (Right) with subtle scroll parallax */}
+            <motion.div
+              style={prefersReduced ? undefined : { y: rightColumnY }}
+              className="space-y-4 sm:space-y-6 mt-10 lg:mt-16"
+            >
               {/* Card 2 */}
               <motion.div
                 variants={fadeInUp}
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3, ease: "easeOut" } }}
-                className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 relative overflow-hidden group transition-all duration-300"
+                whileHover={{
+                  y: -6,
+                  scale: 1.02,
+                  transition: { duration: 0.28, ease: "easeOut" },
+                }}
               >
-                <span className="text-4xl sm:text-5xl font-black text-white block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  99%
-                </span>
-                <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
-                  Client Satisfaction
-                </span>
+                <SpotlightCard
+                  spotlightColor="rgba(255, 255, 255, 0.12)"
+                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[240px] sm:h-[260px] bg-[#121625]/60 border border-white/5 group transition-all duration-300"
+                >
+                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-white mb-2 transition-transform duration-300 group-hover:scale-105">
+                    <OdometerCounter value="99%" />
+                  </div>
+                  <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
+                    Client Satisfaction
+                  </span>
+                </SpotlightCard>
               </motion.div>
 
               {/* Card 4 */}
               <motion.div
                 variants={fadeInUp}
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3, ease: "easeOut" } }}
-                className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#1a0e3c] to-[#04061a] border border-purple-950/40 relative overflow-hidden group transition-all duration-300"
+                whileHover={{
+                  y: -6,
+                  scale: 1.02,
+                  transition: { duration: 0.28, ease: "easeOut" },
+                }}
               >
-                <span className="text-4xl sm:text-5xl font-black text-blue-500 block mb-2 transition-transform duration-300 group-hover:scale-105">
-                  24/7
-                </span>
-                <span className="text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
-                  Service Support
-                </span>
+                <SpotlightCard
+                  spotlightColor="rgba(99, 102, 241, 0.18)"
+                  className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-center items-center text-center h-[200px] sm:h-[220px] bg-gradient-to-br from-[#1a0e3c] to-[#04061a] border border-purple-950/40 group transition-all duration-300"
+                >
+                  <div className="relative z-10 text-4xl sm:text-5xl font-black text-blue-500 mb-2 transition-transform duration-300 group-hover:scale-105">
+                    <OdometerCounter value="24/7" />
+                  </div>
+                  <span className="relative z-10 text-xs sm:text-sm font-medium text-slate-400 max-w-[120px] sm:max-w-none">
+                    Service Support
+                  </span>
+                </SpotlightCard>
               </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right side: Team introduction and key focus points */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 space-y-8"
           >
             {/* Category label */}
@@ -115,10 +171,12 @@ export function Stats() {
 
             {/* Heading */}
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Your Dedicated Team of{" "}
-              <span className="text-gradient-indigo-purple font-black">
-                Skilled Engineers
-              </span>
+              <MaskedLineReveal>Your Dedicated Team of</MaskedLineReveal>
+              <MaskedLineReveal delay={0.12}>
+                <span className="text-gradient-indigo-purple font-black">
+                  Skilled Engineers
+                </span>
+              </MaskedLineReveal>
             </h2>
 
             {/* Paragraph */}
@@ -133,7 +191,7 @@ export function Stats() {
             <div className="space-y-6 pt-2">
               {/* List item 1 */}
               <div className="flex gap-4 items-start group">
-                <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400 group-hover:bg-indigo-500/20 transition-all duration-300 shrink-0">
+                <div className="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-400 group-hover:bg-indigo-500/20 group-hover:scale-105 transition-all duration-300 shrink-0">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
@@ -149,7 +207,7 @@ export function Stats() {
 
               {/* List item 2 */}
               <div className="flex gap-4 items-start group">
-                <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-lg text-cyan-400 group-hover:bg-cyan-500/20 transition-all duration-300 shrink-0">
+                <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-lg text-cyan-400 group-hover:bg-cyan-500/20 group-hover:scale-105 transition-all duration-300 shrink-0">
                   <Code size={20} />
                 </div>
                 <div>

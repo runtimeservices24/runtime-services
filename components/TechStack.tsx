@@ -3,56 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { MagneticWrapper, RollingText } from "./MotionPrimitives";
 
 interface TechItem {
   name: string;
   icon: string;
   alt: string;
-  width?: number;
-  height?: number;
 }
 
 const techStack: TechItem[] = [
-  {
-    name: "React",
-    icon: "/assets/icons/react.png",
-    alt: "React logo",
-  },
-  {
-    name: "Next.js",
-    icon: "/assets/icons/nextjs.png",
-    alt: "Next.js logo",
-  },
-  {
-    name: "Flutter",
-    icon: "/assets/icons/flutter.png",
-    alt: "Flutter logo",
-  },
-  {
-    name: "Node.js",
-    icon: "/assets/icons/js.png",
-    alt: "Node.js logo",
-  },
-  {
-    name: "TypeScript",
-    icon: "/assets/icons/ts.png",
-    alt: "TypeScript logo",
-  },
-  {
-    name: "Firebase",
-    icon: "/assets/icons/firebase.png",
-    alt: "Firebase logo",
-  },
-  {
-    name: "PostgreSQL",
-    icon: "/assets/icons/postgre.png",
-    alt: "PostgreSQL logo",
-  },
-  {
-    name: "AWS",
-    icon: "/assets/icons/aws.png",
-    alt: "AWS logo",
-  },
+  { name: "React", icon: "/assets/icons/react.png", alt: "React logo" },
+  { name: "Next.js", icon: "/assets/icons/nextjs.png", alt: "Next.js logo" },
+  { name: "Flutter", icon: "/assets/icons/flutter.png", alt: "Flutter logo" },
+  { name: "Node.js", icon: "/assets/icons/js.png", alt: "Node.js logo" },
+  { name: "TypeScript", icon: "/assets/icons/ts.png", alt: "TypeScript logo" },
+  { name: "Firebase", icon: "/assets/icons/firebase.png", alt: "Firebase logo" },
+  { name: "PostgreSQL", icon: "/assets/icons/postgre.png", alt: "PostgreSQL logo" },
+  { name: "AWS", icon: "/assets/icons/aws.png", alt: "AWS logo" },
 ];
 
 interface TechStackProps {
@@ -63,28 +30,9 @@ export function TechStack({ onSelectService }: TechStackProps = {}) {
   const handleSelectCustomStack = () => {
     onSelectService?.("Custom Software / Other");
   };
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
 
   return (
-    <section className="relative z-10 py-16 sm:py-20 border-t border-white/5 bg-[#02020a]">
+    <section className="relative z-10 py-16 sm:py-24 border-t border-white/5 bg-[#02020a] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Heading */}
         <motion.div
@@ -99,60 +47,71 @@ export function TechStack({ onSelectService }: TechStackProps = {}) {
           </span>
         </motion.div>
 
-        {/* Tech Stack Row & Any Stack Button */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="flex flex-wrap items-center justify-center gap-8 sm:gap-10 md:gap-12 lg:gap-14"
-        >
+        {/* Desktop Infinite Marquee Track (pauses on hover) */}
+        <div className="hidden md:block relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] mb-12">
+          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+            {[...techStack, ...techStack].map((tech, idx) => (
+              <div
+                key={`${tech.name}-${idx}`}
+                className="flex flex-col items-center justify-center gap-3 px-10 py-3 group cursor-default shrink-0"
+              >
+                <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-110">
+                  <Image
+                    src={tech.icon}
+                    alt={tech.alt}
+                    width={40}
+                    height={40}
+                    style={{ width: "auto", height: "auto" }}
+                    className="object-contain max-h-10 max-w-[40px] filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] group-hover:brightness-125 transition-all duration-300"
+                  />
+                </div>
+                <span className="text-[13px] font-medium text-slate-400 group-hover:text-white transition-colors duration-200">
+                  {tech.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile Static Responsive Grid */}
+        <div className="grid grid-cols-4 gap-6 md:hidden mb-10">
           {techStack.map((tech) => (
-            <motion.div
+            <div
               key={tech.name}
-              variants={itemVariants}
-              whileHover={{ y: -4, scale: 1.05 }}
-              transition={{ duration: 0.2 }}
-              className="flex flex-col items-center justify-center gap-3 group cursor-default"
+              className="flex flex-col items-center justify-center gap-2.5"
             >
-              {/* Icon Container */}
-              <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center transition-transform duration-300">
+              <div className="relative w-8 h-8 flex items-center justify-center">
                 <Image
                   src={tech.icon}
                   alt={tech.alt}
-                  width={36}
-                  height={36}
+                  width={32}
+                  height={32}
                   style={{ width: "auto", height: "auto" }}
-                  className="object-contain max-h-8 sm:max-h-9 max-w-[36px] filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)] group-hover:brightness-110 transition-all duration-300"
+                  className="object-contain max-h-8 max-w-[32px]"
                 />
               </div>
-
-              {/* Label */}
-              <span className="text-xs sm:text-[13px] font-medium text-slate-400 group-hover:text-slate-200 transition-colors duration-200">
+              <span className="text-[11px] font-medium text-slate-400 text-center">
                 {tech.name}
               </span>
-            </motion.div>
+            </div>
           ))}
+        </div>
 
-          {/* "+ any stack you need" Capsule Pill Button */}
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ scale: 1.04, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center"
-          >
+        {/* "+ any stack you need" Capsule Pill Button */}
+        <div className="flex justify-center">
+          <MagneticWrapper strength={8}>
             <Link
               href="#contact"
               onClick={handleSelectCustomStack}
-              className="inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 rounded-full border border-slate-700/70 hover:border-indigo-500/50 bg-[#0a0d1d]/80 hover:bg-[#11162e]/90 text-slate-300 hover:text-white text-xs sm:text-sm font-medium tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.25)] backdrop-blur-md transition-all duration-300 group"
+              className="group inline-flex items-center justify-center px-6 py-3 rounded-full border border-slate-700/70 hover:border-indigo-500/60 bg-[#0a0d1d]/85 hover:bg-[#11162e]/95 text-slate-300 hover:text-white text-xs sm:text-sm font-medium tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:shadow-[0_0_24px_rgba(99,102,241,0.3)] backdrop-blur-md transition-all duration-300"
             >
-              <span className="text-slate-400 group-hover:text-indigo-300 font-semibold mr-1.5 transition-colors duration-200">
+              <span className="text-indigo-400 group-hover:text-cyan-300 font-bold mr-2 transition-colors duration-200">
                 +
               </span>
-              <span>any stack you need</span>
+              <RollingText text="any stack you need" />
             </Link>
-          </motion.div>
-        </motion.div>
+          </MagneticWrapper>
+        </div>
       </div>
     </section>
   );

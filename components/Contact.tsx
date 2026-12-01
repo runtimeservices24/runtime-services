@@ -3,6 +3,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, ChevronDown, CheckCircle2 } from "lucide-react";
+import {
+  CopyEmailPill,
+  MaskedLineReveal,
+  RollingText,
+  SpotlightCard,
+} from "./MotionPrimitives";
 
 const PROJECT_TYPE_OPTIONS = [
   "Website Development",
@@ -103,9 +109,11 @@ export function Contact({
       setTimeout(() => {
         setIsSubmitted(false);
       }, 5000);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setErrorMessage(
-        err.message || "Failed to send message. Please try again later."
+        err instanceof Error
+          ? err.message
+          : "Failed to send message. Please try again later."
       );
     } finally {
       setIsSubmitting(false);
@@ -140,9 +148,11 @@ export function Contact({
 
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15]">
-              Let&apos;s Build Something{" "}
-              <span className="text-[#a855f7] font-black">Incredible</span>{" "}
-              Together
+              <MaskedLineReveal>Let&apos;s Build Something</MaskedLineReveal>
+              <MaskedLineReveal delay={0.12}>
+                <span className="text-[#a855f7] font-black">Incredible</span>{" "}
+                Together
+              </MaskedLineReveal>
             </h2>
 
             {/* Description */}
@@ -152,7 +162,7 @@ export function Contact({
             </p>
 
             {/* Contact Details List */}
-            <div className="space-y-6 pt-2">
+            <div className="space-y-4 pt-2">
               {/* Email Us */}
               <a
                 href="mailto:runtimeservices24@gmail.com"
@@ -170,6 +180,10 @@ export function Contact({
                   </div>
                 </div>
               </a>
+
+              <div>
+                <CopyEmailPill />
+              </div>
 
               {/* Our Office */}
               {/* <div className="flex items-center gap-4 group p-2 -ml-2 rounded-2xl hover:bg-white/[0.03] transition-colors duration-300">
@@ -250,8 +264,11 @@ export function Contact({
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="relative rounded-3xl p-7 sm:p-10 md:p-11 bg-[#090d19]/90 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/20">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <SpotlightCard
+              spotlightColor="rgba(99, 102, 241, 0.14)"
+              className="group relative rounded-3xl p-7 sm:p-10 md:p-11 bg-[#090d19]/90 border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/25"
+            >
+              <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
                 {/* Honeypot field: off-screen and skipped by keyboard/screen readers, so only bots fill it */}
                 <div aria-hidden="true" className="absolute -left-[10000px] w-px h-px overflow-hidden">
                   <label htmlFor="website">Website</label>
@@ -407,7 +424,7 @@ export function Contact({
                   <button
                     type="submit"
                     disabled={isSubmitting || isSubmitted}
-                    className="w-full py-4 px-6 rounded-xl font-semibold text-base text-white bg-[#3b82f6] hover:bg-[#2563eb] active:scale-[0.99] transition-all duration-300 shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_4px_35px_rgba(59,130,246,0.55)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                    className="group w-full py-4 px-6 rounded-xl font-semibold text-base text-white bg-gradient-to-r from-[#3b82f6] to-indigo-600 hover:from-[#2563eb] hover:to-indigo-500 active:scale-[0.99] transition-all duration-300 shadow-[0_4px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_4px_35px_rgba(59,130,246,0.55)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <div className="flex items-center gap-2">
@@ -420,7 +437,7 @@ export function Contact({
                         <span>Message Sent Successfully!</span>
                       </div>
                     ) : (
-                      <span>Send Message</span>
+                      <RollingText text="Send Message" />
                     )}
                   </button>
                 </div>
@@ -451,7 +468,7 @@ export function Contact({
                   )}
                 </AnimatePresence>
               </form>
-            </div>
+            </SpotlightCard>
 
             {/* What happens next: sets expectations before visitors hit Send */}
             <div className="mt-6 px-1">
